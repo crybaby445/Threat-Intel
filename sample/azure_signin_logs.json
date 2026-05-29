@@ -1,0 +1,131 @@
+[
+  {
+    "id": "5d2e9a01-3c44-4f7b-9b21-7a8e1c0d4f10",
+    "createdDateTime": "2026-05-27T13:58:22Z",
+    "_comment": "BASELINE — legitimate interactive sign-in from corporate network earlier the same day. Note the sessionId that will later be reused by the attacker.",
+    "userDisplayName": "Jordan Miller",
+    "userPrincipalName": "jordan.miller@contoso.com",
+    "userId": "8c4a9e22-1f7b-4d3a-9c61-2a7e5f0b3d44",
+    "appDisplayName": "Office 365 Exchange Online",
+    "appId": "00000002-0000-0ff1-ce00-000000000000",
+    "clientAppUsed": "Browser",
+    "correlationId": "b71f0c9a-2d54-43e6-8c19-5f0a2b7d9e11",
+    "conditionalAccessStatus": "success",
+    "isInteractive": true,
+    "resourceDisplayName": "Office 365 Exchange Online",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 Edg/124.0.0.0",
+    "ipAddress": "203.0.113.45",
+    "authenticationRequirement": "multiFactorAuthentication",
+    "tokenIssuerType": "AzureAD",
+    "location": {
+      "city": "Seattle",
+      "state": "Washington",
+      "countryOrRegion": "US",
+      "geoCoordinates": { "latitude": 47.6062, "longitude": -122.3321 }
+    },
+    "deviceDetail": {
+      "deviceId": "d9117a3e-6b54-4c08-bf21-0e2a9c7d4b88",
+      "displayName": "FIN-WS-0427",
+      "operatingSystem": "Windows 10",
+      "browser": "Edge 124.0.0",
+      "isCompliant": true,
+      "isManaged": true,
+      "trustType": "Hybrid Azure AD joined"
+    },
+    "status": { "errorCode": 0, "failureReason": "Other.", "additionalDetails": "MFA requirement satisfied by claim in the token" },
+    "mfaDetail": { "authMethod": "Microsoft Authenticator - push", "authDetail": "MFA completed in Azure AD" },
+    "authenticationDetails": [
+      { "authenticationStepDateTime": "2026-05-27T13:58:20Z", "authenticationMethod": "Password", "succeeded": true },
+      { "authenticationStepDateTime": "2026-05-27T13:58:22Z", "authenticationMethod": "Microsoft Authenticator", "succeeded": true }
+    ],
+    "sessionId": "f3a9c1d4-7e82-4b65-a0d3-19c7e4b8f201",
+    "riskState": "none",
+    "riskLevelDuringSignIn": "none",
+    "riskDetail": "none",
+    "riskEventTypes": []
+  },
+  {
+    "id": "9f3c1b78-8a22-4e0d-b4f6-c1d92e7a0b55",
+    "createdDateTime": "2026-05-27T15:10:33Z",
+    "_comment": "HIJACK — stolen session cookie replayed from attacker IP/ASN. Same sessionId as baseline. No interactive MFA performed; MFA requirement satisfied by claim already inside the replayed token (T1550.004 / T1078.004). Unmanaged device, foreign geo, impossible travel vs 13:58 Seattle sign-in.",
+    "userDisplayName": "Jordan Miller",
+    "userPrincipalName": "jordan.miller@contoso.com",
+    "userId": "8c4a9e22-1f7b-4d3a-9c61-2a7e5f0b3d44",
+    "appDisplayName": "Office 365 Exchange Online",
+    "appId": "00000002-0000-0ff1-ce00-000000000000",
+    "clientAppUsed": "Browser",
+    "correlationId": "e2a7d4c0-91bf-4a35-8d62-7c0e1f5a3b9d",
+    "conditionalAccessStatus": "success",
+    "isInteractive": false,
+    "resourceDisplayName": "Office 365 Exchange Online",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 Edg/124.0.0.0",
+    "ipAddress": "45.86.230.14",
+    "autonomousSystemNumber": 209854,
+    "authenticationRequirement": "multiFactorAuthentication",
+    "tokenIssuerType": "AzureAD",
+    "incomingTokenType": "primaryRefreshToken",
+    "location": {
+      "city": "Amsterdam",
+      "state": "Noord-Holland",
+      "countryOrRegion": "NL",
+      "geoCoordinates": { "latitude": 52.3676, "longitude": 4.9041 }
+    },
+    "deviceDetail": {
+      "deviceId": "",
+      "displayName": "",
+      "operatingSystem": "Windows 10",
+      "browser": "Edge 124.0.0",
+      "isCompliant": false,
+      "isManaged": false,
+      "trustType": ""
+    },
+    "status": { "errorCode": 0, "failureReason": "Other.", "additionalDetails": "MFA requirement satisfied by claim in the token" },
+    "mfaDetail": {},
+    "authenticationDetails": [
+      { "authenticationStepDateTime": "2026-05-27T15:10:33Z", "authenticationMethod": "Previously satisfied", "authenticationStepResultDetail": "MFA requirement satisfied by claim in the token", "succeeded": true }
+    ],
+    "authenticationProcessingDetails": [
+      { "key": "Is CAE Token", "value": "False" },
+      { "key": "Root Key Identifier", "value": "f3a9c1d4-7e82-4b65-a0d3-19c7e4b8f201" }
+    ],
+    "sessionId": "f3a9c1d4-7e82-4b65-a0d3-19c7e4b8f201",
+    "riskState": "atRisk",
+    "riskLevelDuringSignIn": "high",
+    "riskDetail": "none",
+    "riskEventTypes": ["anomalousToken", "unfamiliarFeatures"]
+  },
+  {
+    "id": "c40b8e15-2f93-4a71-9e3c-6b1d70a8c244",
+    "createdDateTime": "2026-05-27T15:18:51Z",
+    "_comment": "HIJACK — same stolen session pivots to SharePoint Online to access/download files (post-auth activity).",
+    "userDisplayName": "Jordan Miller",
+    "userPrincipalName": "jordan.miller@contoso.com",
+    "userId": "8c4a9e22-1f7b-4d3a-9c61-2a7e5f0b3d44",
+    "appDisplayName": "Office 365 SharePoint Online",
+    "appId": "00000003-0000-0ff1-ce00-000000000000",
+    "clientAppUsed": "Browser",
+    "correlationId": "a18c5e2b-7d40-49f1-bc36-2e9a0f6d1c47",
+    "conditionalAccessStatus": "success",
+    "isInteractive": false,
+    "resourceDisplayName": "Office 365 SharePoint Online",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 Edg/124.0.0.0",
+    "ipAddress": "45.86.230.14",
+    "autonomousSystemNumber": 209854,
+    "authenticationRequirement": "multiFactorAuthentication",
+    "tokenIssuerType": "AzureAD",
+    "incomingTokenType": "primaryRefreshToken",
+    "location": {
+      "city": "Amsterdam",
+      "state": "Noord-Holland",
+      "countryOrRegion": "NL",
+      "geoCoordinates": { "latitude": 52.3676, "longitude": 4.9041 }
+    },
+    "deviceDetail": { "deviceId": "", "displayName": "", "operatingSystem": "Windows 10", "browser": "Edge 124.0.0", "isCompliant": false, "isManaged": false, "trustType": "" },
+    "status": { "errorCode": 0, "failureReason": "Other.", "additionalDetails": "MFA requirement satisfied by claim in the token" },
+    "sessionId": "f3a9c1d4-7e82-4b65-a0d3-19c7e4b8f201",
+    "riskState": "atRisk",
+    "riskLevelDuringSignIn": "high",
+    "riskDetail": "none",
+    "riskEventTypes": ["anomalousToken"]
+  }
+]

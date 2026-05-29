@@ -1,0 +1,99 @@
+[
+  {
+    "id": "Directory_8b2e1f4a-0c93-4d57-a16b-3f9c2e7d0a81_QW5V2",
+    "category": "UserManagement",
+    "correlationId": "e2a7d4c0-91bf-4a35-8d62-7c0e1f5a3b9d",
+    "_comment": "PERSISTENCE — attacker registers a new (rogue) Authenticator method using the hijacked session (T1098.005). correlationId ties back to the hijacked sign-in at 15:10:33.",
+    "activityDisplayName": "User registered security info",
+    "activityDateTime": "2026-05-27T15:22:47Z",
+    "loggedByService": "Authentication Methods",
+    "operationType": "Add",
+    "result": "success",
+    "resultReason": "Microsoft Authenticator app was registered",
+    "initiatedBy": {
+      "user": {
+        "id": "8c4a9e22-1f7b-4d3a-9c61-2a7e5f0b3d44",
+        "displayName": "Jordan Miller",
+        "userPrincipalName": "jordan.miller@contoso.com",
+        "ipAddress": "45.86.230.14"
+      }
+    },
+    "targetResources": [
+      {
+        "id": "8c4a9e22-1f7b-4d3a-9c61-2a7e5f0b3d44",
+        "displayName": "Jordan Miller",
+        "type": "User",
+        "userPrincipalName": "jordan.miller@contoso.com",
+        "modifiedProperties": [
+          { "displayName": "Method", "oldValue": null, "newValue": "\"Microsoft Authenticator\"" },
+          { "displayName": "Device", "oldValue": null, "newValue": "\"SM-G991B (attacker-controlled)\"" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Directory_a47c0e29-5b81-4f30-9c1d-8e0a2f7b3d56_RT9X4",
+    "category": "ApplicationManagement",
+    "correlationId": "e2a7d4c0-91bf-4a35-8d62-7c0e1f5a3b9d",
+    "_comment": "PERSISTENCE — illicit OAuth consent grant for a malicious multi-tenant app with mail/file read scopes (T1098.003 / illicit consent). Provides token-based access that survives password reset.",
+    "activityDisplayName": "Consent to application",
+    "activityDateTime": "2026-05-27T15:25:13Z",
+    "loggedByService": "Core Directory",
+    "operationType": "Assign",
+    "result": "success",
+    "resultReason": "",
+    "initiatedBy": {
+      "user": {
+        "id": "8c4a9e22-1f7b-4d3a-9c61-2a7e5f0b3d44",
+        "displayName": "Jordan Miller",
+        "userPrincipalName": "jordan.miller@contoso.com",
+        "ipAddress": "45.86.230.14"
+      }
+    },
+    "targetResources": [
+      {
+        "id": "c1d0e9f8-a7b6-4c5d-8e3f-2a1b0c9d8e7f",
+        "displayName": "PDF Cloud Sync",
+        "type": "ServicePrincipal",
+        "modifiedProperties": [
+          { "displayName": "ConsentAction.Permissions", "oldValue": null, "newValue": "\"Mail.Read, Mail.ReadWrite, Files.Read.All, offline_access, User.Read\"" },
+          { "displayName": "ConsentContext.IsAdminConsent", "oldValue": null, "newValue": "\"False\"" },
+          { "displayName": "TargetId.ServicePrincipalNames", "oldValue": null, "newValue": "\"https://app.pdf-cloud-sync.io\"" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Directory_f93b2a0c-7e14-4d68-bc52-2c0a9f7e1d34_MK7P2",
+    "category": "UserManagement",
+    "correlationId": "a18c5e2b-7d40-49f1-bc36-2e9a0f6d1c47",
+    "_comment": "PERSISTENCE — attacker creates an inbox rule to auto-delete security/MFA notification emails (T1564.008 - hides defender alerting, mirrors ShinyHunters ToogleBox Recall behavior).",
+    "activityDisplayName": "Set-Mailbox / New-InboxRule",
+    "activityDateTime": "2026-05-27T15:27:55Z",
+    "loggedByService": "Exchange Online",
+    "operationType": "Add",
+    "result": "success",
+    "resultReason": "Inbox rule created",
+    "initiatedBy": {
+      "user": {
+        "id": "8c4a9e22-1f7b-4d3a-9c61-2a7e5f0b3d44",
+        "displayName": "Jordan Miller",
+        "userPrincipalName": "jordan.miller@contoso.com",
+        "ipAddress": "45.86.230.14"
+      }
+    },
+    "targetResources": [
+      {
+        "id": "rule-7d4a0c91",
+        "displayName": "Clean Up",
+        "type": "InboxRule",
+        "modifiedProperties": [
+          { "displayName": "RuleName", "oldValue": null, "newValue": "\"Clean Up\"" },
+          { "displayName": "SubjectContainsWords", "oldValue": null, "newValue": "\"security info;authenticator;sign-in;verification;unusual activity\"" },
+          { "displayName": "DeleteMessage", "oldValue": null, "newValue": "\"True\"" },
+          { "displayName": "MarkAsRead", "oldValue": null, "newValue": "\"True\"" }
+        ]
+      }
+    ]
+  }
+]
